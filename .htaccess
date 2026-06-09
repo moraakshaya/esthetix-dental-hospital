@@ -1,0 +1,26 @@
+RewriteEngine On
+RewriteBase /estheti-hospital/
+
+# Redirect .html requests to .php counterparts
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /estheti-hospital/(.*)\.html\ HTTP/
+RewriteRule ^(.*)\.html$ /estheti-hospital/$1.php [R=301,L]
+
+# Redirect internal .php requests to extensionless URLs (for SEO/Cleanliness)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /estheti-hospital/(.*)\.php\ HTTP/
+RewriteRule ^(.*)\.php$ /estheti-hospital/$1 [R=301,L]
+
+# Check if the requested file with .php extension exists and serve it
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ✅ SEO Friendly Service URLs
+RewriteRule ^service-details/([^/]+)/?$ service-details.php?slug=$1 [L,QSA]
+
+# ✅ SEO Friendly Blog URLs (mapped to blog-details.php)
+RewriteRule ^blogs/([^/]+)/?$ blog-details.php?slug=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Original rule for test
+RewriteRule ^test$ service-details.php [L]

@@ -1,0 +1,51 @@
+# Admin Area Access Control
+# This file ensures proper access control for the admin area
+
+# Deny access to sensitive files
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.bak">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Set default index file
+DirectoryIndex index.php
+
+# Enable error pages (optional)
+ErrorDocument 404 /admin/login.php
+
+
+# =========================
+# ✅ ADD BELOW THIS LINE
+# =========================
+
+RewriteEngine On
+RewriteBase /estheti-hospital/admin/
+
+RewriteRule ^$ index.php [L]
+
+# Skip existing files & folders
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ✅ Service slug URL (IMPORTANT FIX)
+# RewriteRule ^service/([a-zA-Z0-9-]+)/?$ service-details.php?slug=$1 [L,QSA]
+
+# Remove .php from URL (Corrected version)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_FILENAME} \.php$
+RewriteRule ^(.*)\.php$ $1 [R=301,L]
+
+# 2. This rule (the one you are adding) lets the server find the file again
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
