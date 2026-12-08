@@ -443,10 +443,12 @@ include 'header.php';
 
       <!-- All Doctors Grid -->
       <div class="doctors-premium-grid">
-        <?php foreach ($team_members as $index => $member): ?>
+        <?php foreach ($team_members as $index => $member): 
+          $doctorImg = !empty($member['image']) ? $member['image'] : 'images/doctors-imgs/dr-sreedhar-reddy.png';
+        ?>
         <div class="doctor-card-premium wow fadeInUp" data-wow-delay="<?php echo 0.1 + ($index * 0.1); ?>s" data-doctor="doc-<?php echo $member['team_id']; ?>">
           <div class="doctor-image-wrapper">
-            <img src="<?php echo htmlspecialchars($member['image']); ?>" alt="<?php echo htmlspecialchars($member['team_name']); ?>" onerror="this.src='images/doct1.jpeg'">
+            <img src="<?php echo htmlspecialchars($doctorImg); ?>" alt="<?php echo htmlspecialchars($member['team_name']); ?>" onerror="this.onerror=null; this.src='images/doctors-imgs/dr-sreedhar-reddy.png';">
             <div class="doctor-nameplate">
               <h3><?php echo htmlspecialchars($member['team_name']); ?></h3>
               <p><?php echo htmlspecialchars($member['specialization']); ?></p>

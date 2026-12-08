@@ -351,8 +351,8 @@
     <script src="/estheti-hospital/js/jquery.mb.YTPlayer.min.js"></script>
     <!-- Wow js file -->
     <script src="/estheti-hospital/js/wow.js"></script>
-    <!-- Main Custom js file -->
-    <script src="/estheti-hospital/js/function.js"></script>
+    <!-- Main Custom js file with cache busting -->
+    <script src="/estheti-hospital/js/function.js?v=<?php echo file_exists(__DIR__ . '/js/function.js') ? filemtime(__DIR__ . '/js/function.js') : '1.0'; ?>"></script>
 
     <script>
         // Scroll to Top Logic
@@ -376,6 +376,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
           const scrollContainer = document.querySelector(".team-scroll");
+          if (!scrollContainer) return;
           const leftArrow = document.querySelector(".scroll-arrow.left");
           const rightArrow = document.querySelector(".scroll-arrow.right");
         

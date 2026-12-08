@@ -703,8 +703,7 @@ include 'header.php';
                         <?php endif; ?>
                     </div>
                     <!-- Form Start -->
-                    <form id="appointmentForm" action="appointment.php" method="POST" data-toggle="validator"
-                        novalidate>
+                    <form id="appointmentForm" action="appointment.php" method="POST">
                         <div class="row">
                             <div class="form-group col-lg-12 mb-4">
                                 <input type="text" name="name" class="form-control" id="name" placeholder="Full Name"
@@ -887,73 +886,6 @@ include 'header.php';
                     }
                 }
                 e.target.value = value;
-            });
-        }
-
-        // Form submission handling
-        if (form) {
-            form.addEventListener('submit', function (e) {
-                // Basic client-side validation
-                const requiredFields = form.querySelectorAll('[required]');
-                let isValid = true;
-
-                requiredFields.forEach(function (field) {
-                    if (!field.value.trim()) {
-                        isValid = false;
-                        field.classList.add('is-invalid');
-                    } else {
-                        field.classList.remove('is-invalid');
-                    }
-                });
-
-                // Validate email
-                if (emailInput && emailInput.value) {
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(emailInput.value)) {
-                        isValid = false;
-                        emailInput.classList.add('is-invalid');
-                    } else {
-                        emailInput.classList.remove('is-invalid');
-                    }
-                }
-
-                // Validate phone
-                if (phoneInput && phoneInput.value) {
-                    const phoneRegex = /^[0-9+\-\s()]{10,15}$/;
-                    if (!phoneRegex.test(phoneInput.value)) {
-                        isValid = false;
-                        phoneInput.classList.add('is-invalid');
-                    } else {
-                        phoneInput.classList.remove('is-invalid');
-                    }
-                }
-
-                // Validate date
-                if (dateInput && dateInput.value) {
-                    const selectedDate = new Date(dateInput.value);
-                    const today = new Date();
-                    today.setHours(0, 0, 0, 0);
-
-                    if (selectedDate < today) {
-                        isValid = false;
-                        dateInput.classList.add('is-invalid');
-                    } else {
-                        dateInput.classList.remove('is-invalid');
-                    }
-                }
-
-                if (!isValid) {
-                    e.preventDefault();
-                    alert('Please fill in all required fields correctly.');
-                    return false;
-                }
-
-                // Show loading state
-                const submitBtn = form.querySelector('button[type="submit"]');
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Submitting...';
-                }
             });
         }
 

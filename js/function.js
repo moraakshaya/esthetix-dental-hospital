@@ -1,43 +1,43 @@
 (function ($) {
-    "use strict";
-	
-	var $window = $(window); 
-	var $body = $('body'); 
+	"use strict";
+
+	var $window = $(window);
+	var $body = $('body');
 
 	/* Preloader Effect */
-	$window.on('load', function(){
+	$window.on('load', function () {
 		$(".preloader").fadeOut(600);
 	});
 
-	/* Sticky Header */	
-	if($('.active-sticky-header').length){
-		$window.on('resize', function(){
+	/* Sticky Header */
+	if ($('.active-sticky-header').length) {
+		$window.on('resize', function () {
 			setHeaderHeight();
 		});
 
-		function setHeaderHeight(){
-	 		$("header.main-header").css("height", $('header .header-sticky').outerHeight());
-		}	
-	
-		$(window).on("scroll", function() {
+		function setHeaderHeight() {
+			$("header.main-header").css("height", $('header .header-sticky').outerHeight());
+		}
+
+		$(window).on("scroll", function () {
 			var fromTop = $(window).scrollTop();
 			setHeaderHeight();
 			var headerHeight = $('header .header-sticky').outerHeight()
 			$("header .header-sticky").toggleClass("hide", (fromTop > headerHeight + 100));
 			$("header .header-sticky").toggleClass("active", (fromTop > 600));
 		});
-	}	
-	
+	}
+
 	/* Slick Menu JS */
 	$('#menu').slicknav({
-		label : '',
-		prependTo : '.responsive-menu',
+		label: '',
+		prependTo: '.responsive-menu',
 		duration: 0,
 		allowParentLinks: true
 	});
 
 	/* Manual Mobile Menu State Management: Fixes sub-menu closing conflict */
-	$(document).on('click', '.slicknav_btn', function() {
+	$(document).on('click', '.slicknav_btn', function () {
 		if ($(this).hasClass('slicknav_open')) {
 			$('body').addClass('mobile-menu-active');
 		} else {
@@ -45,8 +45,8 @@
 		}
 	});
 
-	if($("a[href='#top']").length){
-		$("a[href='#top']").click(function() {
+	if ($("a[href='#top']").length) {
+		$("a[href='#top']").click(function () {
 			$("html, body").animate({ scrollTop: 0 }, "slow");
 			return false;
 		});
@@ -54,7 +54,7 @@
 
 	/* Hero Slider Layout JS */
 	const hero_slider_layout = new Swiper('.hero-slider-layout .swiper', {
-		slidesPerView : 1,
+		slidesPerView: 1,
 		speed: 1000,
 		spaceBetween: 0,
 		loop: true,
@@ -70,7 +70,7 @@
 	/* testimonial Slider JS */
 	if ($('.testimonial-slider').length) {
 		const testimonial_slider = new Swiper('.testimonial-slider .swiper', {
-			slidesPerView : 1,
+			slidesPerView: 1,
 			speed: 1000,
 			spaceBetween: 30,
 			loop: true,
@@ -86,11 +86,11 @@
 				prevEl: '.testimonial-button-prev',
 			},
 			breakpoints: {
-				768:{
-				  	slidesPerView: 2,
+				768: {
+					slidesPerView: 2,
 				},
-				991:{
-				  	slidesPerView: 3,
+				991: {
+					slidesPerView: 3,
 				}
 			}
 		});
@@ -99,7 +99,7 @@
 	/* Service Single Image Carousel JS */
 	if ($('.service-single-slider').length) {
 		const service_single_slider = new Swiper('.service-single-slider .swiper', {
-			slidesPerView : 1,
+			slidesPerView: 1,
 			speed: 1000,
 			spaceBetween: 10,
 			loop: true,
@@ -119,13 +119,13 @@
 
 	/* Skill Bar */
 	if ($('.skills-progress-bar').length) {
-		$('.skills-progress-bar').waypoint(function() {
-			$('.skillbar').each(function() {
+		$('.skills-progress-bar').waypoint(function () {
+			$('.skillbar').each(function () {
 				$(this).find('.count-bar').animate({
-				width:$(this).attr('data-percent')
-				},2000);
+					width: $(this).attr('data-percent')
+				}, 2000);
 			});
-		},{
+		}, {
 			offset: '50%'
 		});
 	}
@@ -142,77 +142,77 @@
 
 	/* Image Reveal Animation */
 	if ($('.reveal').length) {
-        gsap.registerPlugin(ScrollTrigger);
-        let revealContainers = document.querySelectorAll(".reveal");
-        revealContainers.forEach((container) => {
-            let image = container.querySelector("img");
-            let tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: container,
-                    toggleActions: "play none none none"
-                }
-            });
-            tl.set(container, {
-                autoAlpha: 1
-            });
-            tl.from(container, 1, {
-                xPercent: -100,
-                ease: Power2.out
-            });
-            tl.from(image, 1, {
-                xPercent: 100,
-                scale: 1,
-                delay: -1,
-                ease: Power2.out
-            });
-        });
-    }
+		gsap.registerPlugin(ScrollTrigger);
+		let revealContainers = document.querySelectorAll(".reveal");
+		revealContainers.forEach((container) => {
+			let image = container.querySelector("img");
+			let tl = gsap.timeline({
+				scrollTrigger: {
+					trigger: container,
+					toggleActions: "play none none none"
+				}
+			});
+			tl.set(container, {
+				autoAlpha: 1
+			});
+			tl.from(container, 1, {
+				xPercent: -100,
+				ease: Power2.out
+			});
+			tl.from(image, 1, {
+				xPercent: 100,
+				scale: 1,
+				delay: -1,
+				ease: Power2.out
+			});
+		});
+	}
 
 	/* Text Effect Animation */
 	if ($('.text-anime-style-1').length) {
-		let staggerAmount 	= 0.05,
+		let staggerAmount = 0.05,
 			translateXValue = 0,
-			delayValue 		= 0.5,
-		   animatedTextElements = document.querySelectorAll('.text-anime-style-1');
-		
+			delayValue = 0.5,
+			animatedTextElements = document.querySelectorAll('.text-anime-style-1');
+
 		animatedTextElements.forEach((element) => {
 			let animationSplitText = new SplitText(element, { type: "chars, words" });
-				gsap.from(animationSplitText.words, {
+			gsap.from(animationSplitText.words, {
 				duration: 1,
 				delay: delayValue,
 				x: 20,
 				autoAlpha: 0,
 				stagger: staggerAmount,
 				scrollTrigger: { trigger: element, start: "top 85%" },
-				});
-		});		
+			});
+		});
 	}
-	
-	if ($('.text-anime-style-2').length) {				
-		let	 staggerAmount 		= 0.03,
-			 translateXValue	= 20,
-			 delayValue 		= 0.1,
-			 easeType 			= "power2.out",
-			 animatedTextElements = document.querySelectorAll('.text-anime-style-2');
-		
+
+	if ($('.text-anime-style-2').length) {
+		let staggerAmount = 0.03,
+			translateXValue = 20,
+			delayValue = 0.1,
+			easeType = "power2.out",
+			animatedTextElements = document.querySelectorAll('.text-anime-style-2');
+
 		animatedTextElements.forEach((element) => {
 			let animationSplitText = new SplitText(element, { type: "chars, words" });
-				gsap.from(animationSplitText.chars, {
-					duration: 1,
-					delay: delayValue,
-					x: translateXValue,
-					autoAlpha: 0,
-					stagger: staggerAmount,
-					ease: easeType,
-					scrollTrigger: { trigger: element, start: "top 85%"},
-				});
-		});		
+			gsap.from(animationSplitText.chars, {
+				duration: 1,
+				delay: delayValue,
+				x: translateXValue,
+				autoAlpha: 0,
+				stagger: staggerAmount,
+				ease: easeType,
+				scrollTrigger: { trigger: element, start: "top 85%" },
+			});
+		});
 	}
-	
-	if ($('.text-anime-style-3').length) {		
-		let	animatedTextElements = document.querySelectorAll('.text-anime-style-3');
-		
-		 animatedTextElements.forEach((element) => {
+
+	if ($('.text-anime-style-3').length) {
+		let animatedTextElements = document.querySelectorAll('.text-anime-style-3');
+
+		animatedTextElements.forEach((element) => {
 			//Reset if needed
 			if (element.animation) {
 				element.animation.progress(1).kill();
@@ -231,7 +231,7 @@
 			});
 
 			element.animation = gsap.to(element.split.chars, {
-				scrollTrigger: { trigger: element,	start: "top 90%" },
+				scrollTrigger: { trigger: element, start: "top 90%" },
 				x: "0",
 				y: "0",
 				rotateX: "0",
@@ -240,13 +240,12 @@
 				ease: Back.easeOut,
 				stagger: 0.02,
 			});
-		});		
+		});
 	}
 
 	/* Parallaxie js */
- 	var $parallaxie = $('.parallaxie')
-	if($parallaxie.length && ($window.width() > 991))
-	{
+	var $parallaxie = $('.parallaxie')
+	if ($parallaxie.length && ($window.width() > 991)) {
 		if ($window.width() > 768) {
 			$parallaxie.parallaxie({
 				speed: 0.55,
@@ -271,103 +270,122 @@
 		zoom: {
 			enabled: true,
 			duration: 300, // don't foget to change the duration also in CSS
-			opener: function(element) {
-			  return element.find('img');
+			opener: function (element) {
+				return element.find('img');
 			}
 		}
 	});
 
 	/* Contact form validation */
-	var $contactform = $("#contactForm");
-	$contactform.validator({focus: false}).on("submit", function (event) {
-		if (!event.isDefaultPrevented()) {
-			event.preventDefault();
-			submitForm();
-		}
+	/* Contact form submission */
+	$(document).off("submit", "#contactForm").on("submit", "#contactForm", function (event) {
+		event.preventDefault();
+		submitForm();
 	});
 
-	function submitForm(){
-		/* Ajax call to submit form */
+	function submitForm() {
+		var $contactform = $("#contactForm");
+		var $btn = $contactform.find('button[type="submit"]');
+		var origHtml = $btn.data('orig-html') || $btn.html() || 'submit now';
+		$btn.data('orig-html', origHtml);
+		$btn.prop('disabled', true).html('<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...');
+
 		$.ajax({
 			type: "POST",
-			url: "form-process.php",
+			url: "/estheti-hospital/form-process.php",
 			data: $contactform.serialize(),
-			success : function(text){
-				if (text == "success"){
+			success: function (text) {
+				if (text.trim() == "success") {
 					formSuccess();
 				} else {
-					submitMSG(false,text);
+					submitMSG(false, text);
 				}
+			},
+			error: function (xhr, status, error) {
+				submitMSG(false, "An error occurred (" + status + "). Please try again or call us directly.");
+			},
+			complete: function () {
+				$btn.prop('disabled', false).html($btn.data('orig-html') || 'submit now');
 			}
 		});
 	}
 
-	function formSuccess(){
+	function formSuccess() {
+		var $contactform = $("#contactForm");
 		$contactform[0].reset();
-		submitMSG(true, "Message Sent Successfully!")
+		submitMSG(true, "Thank you! Your message has been sent successfully.");
 	}
 
-	function submitMSG(valid, msg){
-		if(valid){
-			var msgClasses = "h3 text-success";
-		} else {
-			var msgClasses = "h3 text-danger";
+	function submitMSG(valid, msg) {
+		var msgClasses = valid ? "h3 text-success" : "h3 text-danger";
+		var $msg = $("#contactForm").find("#msgSubmit");
+		if (!$msg.length) {
+			$msg = $("#msgSubmit");
 		}
-		$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
+		$msg.removeClass().addClass(msgClasses).text(msg).show();
 	}
-	/* Contact form validation end */
+	/* Contact form submission end */
 
-	/* Appointment form validation */
-	var $appointmentForm = $("#appointmentForm");
-	$appointmentForm.validator({focus: false}).on("submit", function (event) {
-		if (!event.isDefaultPrevented()) {
-			event.preventDefault();
-			submitappointmentForm();
-		}
+	/* Appointment form submission */
+	$(document).off("submit", "#appointmentForm").on("submit", "#appointmentForm", function (event) {
+		event.preventDefault();
+		submitappointmentForm();
 	});
 
-	function submitappointmentForm(){
-		/* Ajax call to submit form */
+	function submitappointmentForm() {
+		var $appointmentForm = $("#appointmentForm");
+		var $btn = $appointmentForm.find('button[type="submit"]');
+		var origHtml = $btn.data('orig-html') || $btn.html() || 'Book Appointment';
+		$btn.data('orig-html', origHtml);
+		$btn.prop('disabled', true).html('<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...');
+
 		$.ajax({
 			type: "POST",
-			url: "form-appointment.php",
+			url: "/estheti-hospital/form-appointment.php",
 			data: $appointmentForm.serialize(),
-			success : function(text){
-				if (text == "success"){
+			success: function (text) {
+				if (text.trim() == "success") {
 					appointmentformSuccess();
 				} else {
-					appointmentsubmitMSG(false,text);
+					appointmentsubmitMSG(false, text);
 				}
+			},
+			error: function (xhr, status, error) {
+				appointmentsubmitMSG(false, "An error occurred (" + status + "). Please try again or call us directly.");
+			},
+			complete: function () {
+				$btn.prop('disabled', false).html($btn.data('orig-html') || 'Book Appointment');
 			}
 		});
 	}
 
-	function appointmentformSuccess(){
+	function appointmentformSuccess() {
+		var $appointmentForm = $("#appointmentForm");
 		$appointmentForm[0].reset();
-		appointmentsubmitMSG(true, "Message Sent Successfully!")
+		appointmentsubmitMSG(true, "Appointment Booked Successfully! We will contact you shortly.");
 	}
 
-	function appointmentsubmitMSG(valid, msg){
-		if(valid){
-			var msgClasses = "h3 text-success";
-		} else {
-			var msgClasses = "h3 text-danger";
+	function appointmentsubmitMSG(valid, msg) {
+		var msgClasses = valid ? "h3 text-success" : "h3 text-danger";
+		var $msg = $("#appointmentForm").find("#msgSubmit");
+		if (!$msg.length) {
+			$msg = $("#msgSubmit");
 		}
-		$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
+		$msg.removeClass().addClass(msgClasses).text(msg).show();
 	}
-	/* Appointment form validation end */
-	
+	/* Appointment form submission end */
+
 	/* Interactive Process Layout Start */
 	var element = $('.interactive');
-    if (element.hasClass('interactive-process-layout')) {                
+	if (element.hasClass('interactive-process-layout')) {
 		var items = element.find('.interactive-inner-process');
 		if (items.length) {
 			items.on({
-				mouseenter: function() {
+				mouseenter: function () {
 					var index = $(this).data('index'),
 						targetImg = element.find(`.interactive-process-image.img-${index}`);
-		
-					if($(this).hasClass('activate')) return;
+
+					if ($(this).hasClass('activate')) return;
 
 					items.removeClass('activate');
 					$(this).addClass('activate');
@@ -375,15 +393,15 @@
 					element.find('.interactive-process-image').removeClass('show');
 					targetImg.addClass('show');
 				},
-				mouseleave: function() {
+				mouseleave: function () {
 					//stuff to do on mouse leave
 				}
 			});
-		}                 
+		}
 	}
 	/* Interactive Process Layout End */
 
-	/* Animated Wow Js */	
+	/* Animated Wow Js */
 	new WOW().init();
 
 	/* Popup Video */
@@ -396,5 +414,5 @@
 			fixedContentPos: true
 		});
 	}
-	
+
 })(jQuery);

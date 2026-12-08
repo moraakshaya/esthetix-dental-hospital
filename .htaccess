@@ -5,7 +5,8 @@ RewriteBase /estheti-hospital/
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /estheti-hospital/(.*)\.html\ HTTP/
 RewriteRule ^(.*)\.html$ /estheti-hospital/$1.php [R=301,L]
 
-# Redirect internal .php requests to extensionless URLs (for SEO/Cleanliness)
+# Redirect internal .php requests to extensionless URLs (for SEO/Cleanliness) - only GET requests
+RewriteCond %{REQUEST_METHOD} !POST
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /estheti-hospital/(.*)\.php\ HTTP/
 RewriteRule ^(.*)\.php$ /estheti-hospital/$1 [R=301,L]
 

@@ -615,8 +615,8 @@ include 'header.php';
                     </div>
                     <!-- Section Title End -->
 
-                    <form id="contactForm" action="contact.php" method="POST" data-toggle="validator"
-                        class="wow fadeInUp" data-wow-delay="0.5s" novalidate>
+                    <form id="contactForm" action="contact.php" method="POST"
+                        class="wow fadeInUp" data-wow-delay="0.5s">
                         <div class="row">
                             <div class="form-group col-md-12 mb-4">
                                 <label>full name</label>
@@ -852,83 +852,6 @@ include 'header.php';
             messageInput.addEventListener('input', updateCounter);
             updateCounter();
         }
-
-        // Form submission handling
-        if (form) {
-            form.addEventListener('submit', function (e) {
-                // Basic client-side validation
-                const requiredFields = form.querySelectorAll('[required]');
-                let isValid = true;
-
-                requiredFields.forEach(function (field) {
-                    if (!field.value.trim()) {
-                        isValid = false;
-                        field.classList.add('is-invalid');
-                    } else {
-                        field.classList.remove('is-invalid');
-                    }
-                });
-
-                // Validate email
-                if (emailInput && emailInput.value) {
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(emailInput.value)) {
-                        isValid = false;
-                        emailInput.classList.add('is-invalid');
-                    } else {
-                        emailInput.classList.remove('is-invalid');
-                    }
-                }
-
-                // Validate phone
-                if (phoneInput && phoneInput.value) {
-                    const phoneRegex = /^[0-9+\-\s()]{10,15}$/;
-                    if (!phoneRegex.test(phoneInput.value)) {
-                        isValid = false;
-                        phoneInput.classList.add('is-invalid');
-                    } else {
-                        phoneInput.classList.remove('is-invalid');
-                    }
-                }
-
-                // Validate name length
-                if (fullnameInput && fullnameInput.value && fullnameInput.value.length < 2) {
-                    isValid = false;
-                    fullnameInput.classList.add('is-invalid');
-                } else if (fullnameInput) {
-                    fullnameInput.classList.remove('is-invalid');
-                }
-
-                // Validate message length
-                if (messageInput && messageInput.value && messageInput.value.length < 10) {
-                    isValid = false;
-                    messageInput.classList.add('is-invalid');
-                } else if (messageInput) {
-                    messageInput.classList.remove('is-invalid');
-                }
-
-                if (!isValid) {
-                    e.preventDefault();
-                    alert('Please fill in all required fields correctly.');
-                    return false;
-                }
-
-                // Show loading state
-                const submitBtn = form.querySelector('button[type="submit"]');
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Sending...';
-                }
-            });
-        }
-
-        // Clear validation classes on input
-        const inputs = form.querySelectorAll('input, select, textarea');
-        inputs.forEach(function (input) {
-            input.addEventListener('input', function () {
-                this.classList.remove('is-invalid');
-            });
-        });
 
         // Auto-resize textarea
         if (messageInput) {

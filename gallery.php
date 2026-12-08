@@ -178,8 +178,6 @@ include 'header.php';
                                 <div class="overlay-content">
                                     <div class="overlay-icon"><i class="fas fa-eye"></i></div>
                                     <div class="view-tagline">View</div>
-                                    <h4><?= htmlspecialchars($display_name) ?></h4>
-                                    <span><?= ucfirst($category) ?></span>
                                 </div>
                             </div>
                         </div>
@@ -376,7 +374,7 @@ include 'header.php';
         font-weight: 700;
         font-size: 11px;
         text-transform: uppercase;
-        margin-bottom: 10px;
+        margin-bottom: 0;
         letter-spacing: 1.5px;
         box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     }
